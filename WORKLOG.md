@@ -1,5 +1,12 @@
 # WORKLOG
 
+## 2026-12-20 · GitHub 공개 저장소 + 온라인 데모 배포
+- 한 일: 공개 저장소 생성·업로드, GitHub Actions로 main 에 올릴 때마다 자동 빌드·배포되는 GitHub Pages 설정, README에 데모·영상 링크 추가
+- 결과물: https://github.com/yabbiya/threejs-world-disc · 데모 https://yabbiya.github.io/threejs-world-disc/
+- 검증: 배포 성공(Actions 실행 50517423728), 데모 페이지 콘솔 오류 0건, 6초 지점 화면 정상
+- 안 된 방법과 이유: 첫 배포는 Pages를 켜기 전에 실행돼 취소됨 → Pages 활성화 후 수동 재실행. 74MB 원본 영상은 GitHub 용량 경고 때문에 제외. 커밋 작성자는 실제 메일 대신 GitHub noreply 주소 사용
+- 다음 할 일: Actions의 Node 20 지원 종료 경고 → 액션 버전 올리기 검토
+
 ## 2026-12-17 · MP4 영상 녹화
 - 한 일: 장면에 녹화 모드(`?record`, `__renderAt(초)`) 추가, Edge + playwright-core로 360프레임을 한 장씩 캡처해 ffmpeg로 H.264 MP4 변환하는 `scripts/record.mjs`와 `npm run record` 추가
 - 결과물: `video/world-disc-12s-loop.mp4`(1920×1080·30fps·12초, 24.8MB), `video/world-disc-36s-3loops.mp4`(36초, 74.3MB)
