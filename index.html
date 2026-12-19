@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>World Disc — 인류 문명 진화사</title>
+    <style>
+      :root {
+        --hud-font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+        --hud-ink: #f4efe8;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #05060d;
+        color: var(--hud-ink);
+        font-family: var(--hud-font);
+      }
+      canvas#scene {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        touch-action: none; /* 터치 드래그를 스크롤 대신 장면 회전에 사용 */
+        cursor: grab;
+      }
+      canvas#scene:active {
+        cursor: grabbing;
+      }
+
+      .hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        text-shadow: 0 1px 12px rgb(0 0 0 / 0.55);
+      }
+      .title {
+        position: absolute;
+        top: clamp(14px, 3vh, 32px);
+        left: clamp(16px, 3vw, 40px);
+        letter-spacing: 0.32em;
+        font-size: clamp(10px, 1.1vw, 13px);
+        opacity: 0.72;
+        text-transform: uppercase;
+      }
+      .title strong {
+        display: block;
+        letter-spacing: 0.08em;
+        font-size: clamp(15px, 1.7vw, 21px);
+        font-weight: 600;
+        text-transform: none;
+        opacity: 1;
+        margin-top: 4px;
+      }
+
+      .captions {
+        position: absolute;
+        left: 50%;
+        bottom: clamp(64px, 11vh, 120px);
+        translate: -50% 0;
+        width: min(90vw, 640px);
+        height: 5.2em;
+        text-align: center;
+      }
+      .caption {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      .caption .era {
+        font-size: clamp(22px, 3.4vw, 42px);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .caption .sub {
+        margin-top: 6px;
+        font-size: clamp(12px, 1.3vw, 16px);
+        letter-spacing: 0.18em;
+        opacity: 0.8;
+      }
+
+      .timeline {
+        position: absolute;
+        left: 50%;
+        bottom: clamp(34px, 6vh, 64px);
+        translate: -50% 0;
+        width: min(70vw, 420px);
+        height: 3px;
+        border-radius: 3px;
+        background: rgb(255 255 255 / 0.18);
+        overflow: hidden;
+      }
+      .timeline .bar {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #ff9a4a, #c9a27a 33%, #39e1ff 60%, #b6f08a);
+        transform-origin: left center;
+        scale: 0 1;
+      }
+
+      .help {
+        position: absolute;
+        left: clamp(16px, 3vw, 40px);
+        bottom: clamp(14px, 3vh, 28px);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        opacity: 0.6;
+      }
+      .controls {
+        position: absolute;
+        right: clamp(16px, 3vw, 40px);
+        bottom: clamp(14px, 3vh, 28px);
+        display: flex;
+        gap: 8px;
+        pointer-events: auto;
+      }
+      .controls button {
+        font: inherit;
+        font-size: 12px;
+        color: var(--hud-ink);
+        background: rgb(10 12 24 / 0.45);
+        border: 1px solid rgb(255 255 255 / 0.28);
+        border-radius: 999px;
+        padding: 6px 14px;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        transition: background-color 0.2s, border-color 0.2s;
+      }
+      .controls button:hover {
+        background: rgb(255 255 255 / 0.14);
+        border-color: rgb(255 255 255 / 0.5);
+      }
+      .controls button:focus-visible {
+        outline: 2px solid #39e1ff;
+        outline-offset: 2px;
+      }
+      .controls button[hidden] {
+        display: none;
+      }
+
+      /* 녹화 모드: 조작 안내와 버튼은 영상에 넣지 않는다 */
+      .record .help,
+      .record .controls {
+        display: none;
+      }
+
+      .loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        letter-spacing: 0.3em;
+        font-size: 12px;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      .loading[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="회전하는 원반 위에서 불의 발견, 산업혁명, AI 미래 도시, 자연의 회귀로 이어지는 3D 애니메이션"></canvas>
+    <div class="loading" id="loading">LOADING WORLD…</div>
+
+    <div class="hud">
+      <div class="title">World Disc<strong>인류 문명 진화사</strong></div>
+
+      <div class="captions" aria-live="polite">
+        <div class="caption" data-era="0"><div class="era">Ⅰ · 불의 발견</div><div class="sub">야생의 숲, 첫 번째 불꽃</div></div>
+        <div class="caption" data-era="1"><div class="era">Ⅱ · 산업혁명</div><div class="sub">톱니바퀴와 굴뚝의 도시</div></div>
+        <div class="caption" data-era="2"><div class="era">Ⅲ · AI 시대</div><div class="sub">네온과 데이터의 빛줄기</div></div>
+        <div class="caption" data-era="3"><div class="era">Ⅳ · 자연의 회귀</div><div class="sub">인류가 떠난 뒤, 다시 숲으로</div></div>
+      </div>
+
+      <div class="timeline"><div class="bar" id="bar"></div></div>
+
+      <div class="help" id="help">드래그: 둘러보기 · 휠: 확대/축소 · Space: 일시정지</div>
+      <div class="controls">
+        <button type="button" id="btn-fs" hidden>전체 화면</button>
+        <button type="button" id="btn-pause">일시정지</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
