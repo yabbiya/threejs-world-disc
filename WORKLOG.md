@@ -1,5 +1,11 @@
 # WORKLOG
 
+## 2026-12-21 · README 미리보기·MIT 라이선스·Pages 액션 버전 갱신
+- 한 일: 12초 루프의 1·4·7·10초 프레임을 ffmpeg로 2×2 합성해 `docs/preview.jpg`(1920×1080)를 만들어 README 소개 아래에 넣음. MIT `LICENSE` 추가 및 README 라이선스 절 추가. Pages 워크플로 액션을 checkout·setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5로 올림(태그 존재 먼저 확인). 저장소 About 홈페이지에 데모 주소 설정
+- 결과물: 커밋 865aec4 · 배포 성공(Actions 실행 50641572990, 17초, 경고 주석 없음) · 홈페이지 https://yabbiya.github.io/threejs-world-disc/
+- 안 된 방법과 이유: `gh run list --commit`에 짧은 커밋 번호를 넣으니 실행을 못 찾음 → 최근 실행 목록에서 번호를 찾아 `gh run watch`로 대기
+- 다음 할 일: 없음 (필요하면 세로형 쇼츠 버전 녹화)
+
 ## 2026-12-20 · GitHub 공개 저장소 + 온라인 데모 배포
 - 한 일: 공개 저장소 생성·업로드, GitHub Actions로 main 에 올릴 때마다 자동 빌드·배포되는 GitHub Pages 설정, README에 데모·영상 링크 추가
 - 결과물: https://github.com/yabbiya/threejs-world-disc · 데모 https://yabbiya.github.io/threejs-world-disc/
