@@ -69,6 +69,9 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x000000, 0.02);
 
 const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 400);
+// 세로 녹화(?record + 세로 창) 여부. 쇼츠는 화면이 좁고 길어서 옆에서 보면 원반 양끝이 잘리고
+// 위아래가 하늘·바닥으로 비므로, 이때만 카메라를 높여 내려다본다. 공개 데모 화면은 그대로 둔다.
+const IS_RECORD = new URLSearchParams(location.search).has('record');
 
 const world = new THREE.Group(); // 회전하는 원반과 그 위 모든 것
 scene.add(world);
@@ -1329,7 +1332,8 @@ function applyAtmosphere(w) {
   mixColor(u.horizon.value, 'horizon', w);
   mixColor(u.bottom.value, 'bottom', w);
   mixColor(scene.fog.color, 'fog', w);
-  scene.fog.density = mixNum('fogD', w);
+  // 세로 녹화는 카메라가 약 2배 멀어서 같은 농도면 안개에 묻힌다 → 거리에 맞춰 절반으로
+  scene.fog.density = mixNum('fogD', w) * (IS_RECORD && camera.aspect < 1 ? 0.5 : 1);
   mixColor(sun.color, 'sun', w);
   sun.intensity = mixNum('sunI', w);
   const el = mixNum('sunEl', w);
@@ -1428,13 +1432,15 @@ function updateCamera(dt, p) {
 
   const sway = reducedMotion.matches ? 0 : 1;
   const aspect = camera.aspect;
-  const fit = aspect < 1 ? 1.55 : aspect < 1.4 ? 1.2 : 1; // 세로 화면이면 뒤로 물러남
+  const shorts = IS_RECORD && aspect < 1;
+  const fit = shorts ? 1.8 : aspect < 1 ? 1.55 : aspect < 1.4 ? 1.2 : 1; // 세로 화면이면 뒤로 물러남
   const yaw = cam.yaw + 0.07 * wave(p, 2) * sway;
   // 각 시대가 정면에 오는 순간 살짝 다가감(cos 4주기 = 시대 4개)
   const dist = (21.5 - 1.6 * (0.5 + 0.5 * Math.cos(TAU * p * 4)) * sway) * fit + cam.zoom;
-  const height = 7.0 + cam.pitch * 14 + 0.45 * wave(p, 4, 0.15) * sway;
+  const height = 7.0 + cam.pitch * 14 + 0.45 * wave(p, 4, 0.15) * sway + (shorts ? 14 : 0);
   camera.position.set(Math.sin(yaw) * dist, height, Math.cos(yaw) * dist);
-  lookTarget.set(Math.sin(yaw) * 4.6, 1.5 + cam.pitch * 2, Math.cos(yaw) * 4.6);
+  const lean = shorts ? 1.2 : 4.6; // 쇼츠는 원반 앞쪽 가장자리 대신 중앙을 바라봐야 좌우가 덜 잘린다
+  lookTarget.set(Math.sin(yaw) * lean, (shorts ? -1.5 : 1.5) + cam.pitch * 2, Math.cos(yaw) * lean);
   camera.lookAt(lookTarget);
   sky.position.copy(camera.position);
   stars.position.copy(camera.position);

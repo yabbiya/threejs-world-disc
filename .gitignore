@@ -3,3 +3,5 @@ node_modules/
 .claude/
 # 74MB 원본은 GitHub 용량 경고 때문에 제외 (저용량 사본 world-disc-36s-3loops-small.mp4 를 올림)
 video/world-disc-36s-3loops.mp4
+# 세로 36초 원본(51.7MB)도 GitHub 50MB 경고선을 넘어 제외 (작은 용량판 world-disc-36s-3loops-vertical-small.mp4 를 올림)
+video/world-disc-36s-3loops-vertical.mp4

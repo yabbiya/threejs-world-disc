@@ -147,6 +147,17 @@
         display: none;
       }
 
+      /* 세로 녹화(쇼츠·릴스): 아래쪽 약 25%는 앱의 자막·버튼이 덮으므로 제목을 그 위로 올리고,
+         휴대폰 화면에서 읽히도록 글자를 키운다 */
+      @media (orientation: portrait) {
+        .record .title { top: 7vh; left: 6vw; font-size: 2.2vw; }
+        .record .title strong { font-size: 4vw; }
+        .record .captions { bottom: 26vh; width: 88vw; height: 15vw; }
+        .record .caption .era { font-size: 7vw; }
+        .record .caption .sub { font-size: 3vw; margin-top: 1vw; }
+        .record .timeline { bottom: 23vh; width: 60vw; height: 5px; }
+      }
+
       .loading {
         position: fixed;
         inset: 0;

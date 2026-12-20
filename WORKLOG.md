@@ -1,5 +1,12 @@
 # WORKLOG
 
+## 2026-12-21 · 세로형 쇼츠(1080×1920) 영상 녹화
+- 한 일: `scripts/record.mjs`에 `--vertical`(1080×1920)·`--sample`(1·4·7·10초 사진 4장만) 옵션과 `npm run record:vertical` 추가. 세로 녹화일 때만 카메라를 높여 원반을 내려다보고 중앙을 보게 함(양끝 잘림·빈 하늘 해결), 안개 절반, 시대 제목을 쇼츠 하단 UI(약 25%) 위로 올리고 글자 약 2배
+- 결과물: `video/world-disc-12s-loop-vertical.mp4`(360프레임·12.000초·17.2MB), `video/world-disc-36s-3loops-vertical-small.mp4`(36초·17.2MB). 51.7MB 원본은 .gitignore로 제외. README 영상 절 갱신
+- 검증: ffprobe로 해상도·프레임 수·길이 확인, 루프 이음매(358·359→0·1 프레임) 확인, 가로 샘플이 기존 미리보기와 같음(가로 녹화·공개 데모 영향 없음)
+- 안 된 방법과 이유: 가로 구도 그대로 세로 녹화 → 원반 양끝 잘림·화면 절반이 빈 공간. 카메라를 높이고 가까이 두니 더 잘림 → 뒤로 더 물리고 중앙을 보게 함. 멀어지자 안개에 묻혀 바램 → 세로 녹화만 안개 농도 절반
+- 다음 할 일: 커밋·푸시 여부 결정(아직 안 함)
+
 ## 2026-12-21 · README 미리보기·MIT 라이선스·Pages 액션 버전 갱신
 - 한 일: 12초 루프의 1·4·7·10초 프레임을 ffmpeg로 2×2 합성해 `docs/preview.jpg`(1920×1080)를 만들어 README 소개 아래에 넣음. MIT `LICENSE` 추가 및 README 라이선스 절 추가. Pages 워크플로 액션을 checkout·setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5로 올림(태그 존재 먼저 확인). 저장소 About 홈페이지에 데모 주소 설정
 - 결과물: 커밋 865aec4 · 배포 성공(Actions 실행 50641572990, 17초, 경고 주석 없음) · 홈페이지 https://yabbiya.github.io/threejs-world-disc/

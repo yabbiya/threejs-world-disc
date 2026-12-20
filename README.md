@@ -9,7 +9,7 @@
 ## 바로 보기
 
 - **온라인 데모**: https://yabbiya.github.io/threejs-world-disc/
-- **영상**: [12초 루프](video/world-disc-12s-loop.mp4) · [36초 (3회 반복)](video/world-disc-36s-3loops-small.mp4)
+- **영상**: [12초 루프](video/world-disc-12s-loop.mp4) · [36초 (3회 반복)](video/world-disc-36s-3loops-small.mp4) · 세로 쇼츠 [12초](video/world-disc-12s-loop-vertical.mp4) · [36초](video/world-disc-36s-3loops-vertical-small.mp4)
 - **`dist/index.html` 더블클릭** → 브라우저에서 바로 재생 (서버·인터넷 불필요, 모든 코드가 한 파일에 들어 있음)
 - 조작: 드래그 = 둘러보기 / 휠 = 확대·축소 / Space = 일시정지 / 더블클릭·F·버튼 = 전체 화면
 
@@ -18,7 +18,16 @@
 - `video/world-disc-12s-loop.mp4` — 1920×1080, 30fps, 12초. 반복 재생하면 끊김 없는 무한 루프
 - `video/world-disc-36s-3loops-small.mp4` — 같은 루프를 3번 이어 붙인 36초 버전 (21.9MB, SNS 업로드용).
   `npm run record`로 만드는 74MB 고화질 원본은 GitHub 용량 경고 때문에 저장소에서 제외
-- 다시 녹화: `npm.cmd run record`
+- `video/world-disc-12s-loop-vertical.mp4` — 쇼츠·릴스용 세로 1080×1920, 30fps, 12초 루프 (17.2MB)
+- `video/world-disc-36s-3loops-vertical-small.mp4` — 세로 36초 (3회 반복, 17.2MB). 51.7MB 원본은 저장소에서 제외
+- 다시 녹화: `npm.cmd run record` (가로) · `npm.cmd run record:vertical` (세로)
+- 구도만 미리 보기: `node scripts/record.mjs --vertical --sample` → `.frames/`에 1·4·7·10초 장면 4장
+
+**세로판에서 따로 손본 것**: 가로 구도를 그대로 세로로 찍으면 원반 양끝이 잘리고 화면 절반이 빈 하늘·바닥이 됐다.
+그래서 세로 녹화일 때만 카메라를 약 14 높이 올려 원반을 내려다보게 하고, 원반 앞 가장자리가 아니라 중앙을 바라보게 했다.
+카메라가 멀어지면 안개가 두꺼워져 산업혁명·자연의 회귀 장면이 바래므로, 안개 농도는 절반으로 줄였다.
+또 쇼츠 앱은 화면 아래쪽 약 25%를 자막·버튼으로 덮는다. 그래서 시대 제목을 그 위(아래에서 26%)로 올리고, 휴대폰에서 읽히게 글자를 약 2배로 키웠다.
+이 조정은 녹화 모드(`?record`)이면서 세로 창일 때만 적용돼 공개 데모 화면은 바뀌지 않는다.
 
 **녹화 방식을 고른 이유**: 화면 녹화(실시간 캡처)는 노트북 내장 그래픽처럼 느린 환경에서 프레임이 빠지면
 영상이 끊기고, 12초 길이도 정확히 맞추기 어렵다. 그래서 장면 코드에 "정확히 t초의 장면만 그리는" 기능

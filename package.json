@@ -7,7 +7,8 @@
     "dev": "vite --port 5188 --strictPort",
     "build": "vite build",
     "preview": "vite preview --port 5189",
-    "record": "vite build && node scripts/record.mjs"
+    "record": "vite build && node scripts/record.mjs",
+    "record:vertical": "vite build && node scripts/record.mjs --vertical"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0",
