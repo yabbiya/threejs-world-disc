@@ -1,5 +1,12 @@
 # WORKLOG
 
+## 2026-12-21 · 세로 녹화판 진행 바를 캡션 위로 이동
+- 한 일: `index.html` 세로 녹화 전용 CSS의 `.record .timeline`을 `bottom: 23vh`(쇼츠·릴스 하단 UI 25% 안 → 가려짐)에서 `36vh`(캡션 블록 윗선 약 34.4vh 바로 위)로 옮김. 세로 영상 2개와 README 세로 미리보기 이미지 다시 만듦, README 세로판 설명에 한 줄 추가
+- 결과물: `video/world-disc-12s-loop-vertical.mp4`(360프레임·12초·17.2MB), `video/world-disc-36s-3loops-vertical-small.mp4`(36초·17.3MB, 51.6MB 원본은 계속 제외), `docs/preview-vertical.jpg`
+- 검증: `--sample` 4장에서 겹침·간격 확인 후 본 녹화, 녹화된 7초 프레임에서도 위치 확인. 가로 녹화·공개 데모는 `.record` + 세로 조건 밖이라 영향 없음
+- 안 된 방법과 이유: 안내대로 37vh로 두니 제목 글자와 간격(약 68px)이 제목–부제 간격(약 30px)의 2배라 캡션과 따로 떠 보임 → 36vh로 내려 약 46px로 맞춤
+- 다음 할 일: 없음
+
 ## 2026-12-21 · README 세로 영상 미리보기 이미지
 - 한 일: 세로 12초 루프의 1·4·7·10초 프레임을 ffmpeg로 가로로 나란히 붙여 `docs/preview-vertical.jpg`(1624×720, 124KB) 제작, README 영상 절의 세로 영상 항목 아래에 추가
 - 결과물: `docs/preview-vertical.jpg`, `README.md`
