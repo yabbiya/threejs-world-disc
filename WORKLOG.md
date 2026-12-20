@@ -1,5 +1,11 @@
 # WORKLOG
 
+## 2026-12-21 · README 세로 영상 미리보기 이미지
+- 한 일: 세로 12초 루프의 1·4·7·10초 프레임을 ffmpeg로 가로로 나란히 붙여 `docs/preview-vertical.jpg`(1624×720, 124KB) 제작, README 영상 절의 세로 영상 항목 아래에 추가
+- 결과물: `docs/preview-vertical.jpg`, `README.md`
+- 안 된 방법과 이유: 없음
+- 다음 할 일: 커밋·푸시 여부 결정
+
 ## 2026-12-21 · 세로형 쇼츠(1080×1920) 영상 녹화
 - 한 일: `scripts/record.mjs`에 `--vertical`(1080×1920)·`--sample`(1·4·7·10초 사진 4장만) 옵션과 `npm run record:vertical` 추가. 세로 녹화일 때만 카메라를 높여 원반을 내려다보고 중앙을 보게 함(양끝 잘림·빈 하늘 해결), 안개 절반, 시대 제목을 쇼츠 하단 UI(약 25%) 위로 올리고 글자 약 2배
 - 결과물: `video/world-disc-12s-loop-vertical.mp4`(360프레임·12.000초·17.2MB), `video/world-disc-36s-3loops-vertical-small.mp4`(36초·17.2MB). 51.7MB 원본은 .gitignore로 제외. README 영상 절 갱신

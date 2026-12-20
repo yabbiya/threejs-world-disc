@@ -20,6 +20,9 @@
   `npm run record`로 만드는 74MB 고화질 원본은 GitHub 용량 경고 때문에 저장소에서 제외
 - `video/world-disc-12s-loop-vertical.mp4` — 쇼츠·릴스용 세로 1080×1920, 30fps, 12초 루프 (17.2MB)
 - `video/world-disc-36s-3loops-vertical-small.mp4` — 세로 36초 (3회 반복, 17.2MB). 51.7MB 원본은 저장소에서 제외
+
+![세로 쇼츠 미리보기 — 1초 불의 발견, 4초 산업혁명, 7초 AI 시대, 10초 자연의 회귀](docs/preview-vertical.jpg)
+
 - 다시 녹화: `npm.cmd run record` (가로) · `npm.cmd run record:vertical` (세로)
 - 구도만 미리 보기: `node scripts/record.mjs --vertical --sample` → `.frames/`에 1·4·7·10초 장면 4장
 
